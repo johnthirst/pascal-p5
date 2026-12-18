@@ -41,8 +41,11 @@ begin
 end;
 begin
   for i := 1 to 10 do a[i] := (i * 37) mod 11;
+  write('Before:');
+  for i := 1 to 10 do write(a[i]:3);
+  writeln;
   sort(1, 10);
-  write('Sorted:');
+  write('After: ');
   for i := 1 to 10 do write(a[i]:3);
   writeln
 end.
