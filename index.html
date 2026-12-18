@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pascal-P5 — ISO Pascal Compiler &amp; P-Code VM (WebAssembly)</title>
+  <style>
+    body { font: 15px/1.45 system-ui, -apple-system, sans-serif; max-width: 68rem; margin: 2rem auto; padding: 0 1rem; color: #1b1f23; }
+    h1 { margin-bottom: .25rem; }
+    .sub { color: #57606a; margin-top: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: .75rem 0; }
+    label { font-weight: 600; }
+    select, input[type="file"], textarea { font: inherit; }
+    textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; line-height: 1.45; padding: .6rem; border: 1px solid #bbb; border-radius: 4px; tab-size: 2; }
+    button { padding: .45rem 1rem; font: inherit; cursor: pointer; border: 1px solid #888; border-radius: 4px; background: #f6f8fa; }
+    button#run { background: #1f883d; color: #fff; border-color: #1a7f37; font-weight: 600; }
+    button:disabled { opacity: .5; cursor: default; }
+    .opts label { font-weight: 400; margin-right: .8rem; }
+    #status { font-weight: 600; margin: .5rem 0; color: #0969da; }
+    pre { min-height: 14rem; padding: 1rem; border: 1px solid #ccc; border-radius: 4px; background: #0d1117; color: #e6edf3; overflow: auto; white-space: pre-wrap; font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    footer { margin-top: 1.5rem; font-size: 13px; color: #57606a; }
+    footer a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <h1>Pascal-P5 Compiler &amp; VM (WebAssembly)</h1>
+  <p class="sub">Full <strong>ISO 7185 Pascal-P5 compiler</strong> (<code>pcom.wasm</code>) and <strong>P-code interpreter</strong> (<code>pintw.wasm</code>), compiled to <code>wasm32-wasi</code>. Edit Pascal source below to compile &amp; run live in the browser, or upload a precompiled P-code file.</p>
+
+  <div class="row">
+    <label for="preset">Example:</label>
+    <select id="preset">
+      <option value="hello">hello.pas — Sum 1..10</option>
+      <option value="qs">qs.pas — Recursive Quicksort</option>
+      <option value="primes">primes.pas — Sieve of Eratosthenes (&lt;= 200)</option>
+      <option value="fib">fib.pas — Fibonacci table</option>
+    </select>
+    <span>load <code>.pas</code>:</span>
+    <input id="pasfile" type="file" accept=".pas,.p,.txt">
+    <span>or run precompiled P-code:</span>
+    <input id="pcodefile" type="file" accept=".p5,.prr,.pcode,*">
+  </div>
+
+  <label for="source">Pascal source (<code>.pas</code>):</label>
+  <textarea id="source" rows="15" spellcheck="false"></textarea>
+
+  <div class="row opts">
+    <label><input id="opt-listing" type="checkbox"> Show compiler listing</label>
+    <label><input id="opt-pcode" type="checkbox"> Show generated P-code</label>
+  </div>
+
+  <details>
+    <summary>Optional stdin (for programs reading from <code>input</code>)</summary>
+    <textarea id="stdin" rows="3" placeholder="Optional lines sent to Pascal input..."></textarea>
+  </details>
+
+  <div class="row">
+    <button id="run" type="button">Compile &amp; Run</button>
+    <button id="stop" type="button" disabled>Stop</button>
+    <button id="clear" type="button">Clear</button>
+  </div>
+
+  <p id="status" role="status">Ready.</p>
+  <pre id="output" aria-label="Program output"></pre>
+
+  <footer>&copy; 2026 John Hirst &middot; <a href="LICENSE">All Rights Reserved</a></footer>
+
+  <script src="runner.js"></script>
+</body>
+</html>
